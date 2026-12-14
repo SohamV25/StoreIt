@@ -1,0 +1,24 @@
+{
+  // Add missing imports when you save with Cmd+S
+  "editor.codeActionsOnSave": {
+    "source.addMissingImports.ts": "explicit"
+  },
+
+  // The default ("auto") skips scanning packages when package.json has more
+  // than 10 dependencies, which hides imports like z and zodResolver
+  "js/ts.preferences.includePackageJsonAutoImports": "on",
+
+  // Import as "@/components/..." instead of "../../components/..."
+  "js/ts.preferences.importModuleSpecifier": "non-relative",
+
+  // Never auto-import from these, because their names clash with ours:
+  // @base-ui/react has Button and Input, lucide-react has Link and Image.
+  // Import lucide icons by hand, or remove that line.
+  "js/ts.preferences.autoImportSpecifierExcludeRegexes": [
+    "^@base-ui/react",
+    "^lucide-react",
+    "^next/dist/",
+    "^zod/",
+    "/(dist|src)/"
+  ]
+}

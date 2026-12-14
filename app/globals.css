@@ -92,6 +92,34 @@
   }
 }
 
+/* ===== AUTH FORM */
+/* The trailing "!" lets these win over the default styles that the shadcn
+   components in components/ui apply to the same element. */
+@utility auth-form {
+  @apply flex max-h-[800px] w-full max-w-[580px] flex-col justify-center space-y-6 transition-all lg:h-full lg:space-y-8;
+}
+@utility form-title {
+  @apply h1 text-center text-light-100 md:text-left;
+}
+@utility shad-form-item {
+  @apply flex h-[78px] flex-col justify-center rounded-xl border border-light-300 px-4 shadow-drop-1;
+}
+@utility shad-form-label {
+  @apply body-2! w-full! pt-2! text-light-100!;
+}
+@utility shad-input {
+  @apply body-2! border-none! p-0! shadow-none! ring-0! outline-none! placeholder:text-light-200!;
+}
+@utility shad-form-message {
+  @apply body-2! ml-4! text-red!;
+}
+@utility form-submit-button {
+  @apply primary-btn! h-[66px]!;
+}
+@utility error-message {
+  @apply body-2 mx-auto w-fit rounded-xl bg-error/5 px-8 py-4 text-center text-error;
+}
+
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
