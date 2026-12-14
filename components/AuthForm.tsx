@@ -18,6 +18,7 @@ import {
   FormMessage,
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
+import OTPModal from "@/components/OTPModal"
 
 type FormType = "sign-in" | "sign-up"
 
@@ -34,7 +35,7 @@ const authFormSchema = (formType: FormType) => {
 const AuthForm = ({ type }: { type: FormType }) => {
   const [isLoading, setIsLoading] = useState(false)
   const [errorMessage, setErrorMessage] = useState("")
-  const [accountId, setAccountId] = useState(null)//This state will store the accountId returned from the backend after sending the OTP to the user's email
+  const [tokenId, setTokenId] = useState<string | null>(null) //This state will store the id of the OTP that the backend sent to the user's email
 
   const formSchema = authFormSchema(type)
 
@@ -50,6 +51,7 @@ const AuthForm = ({ type }: { type: FormType }) => {
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     setIsLoading(true);
     setErrorMessage(""); //Reset the error message before making the request
+    setTokenId(null); //Remove the old OTP modal so that it opens again for the new code
 
     try{
         const user = await createAccount({
@@ -57,7 +59,7 @@ const AuthForm = ({ type }: { type: FormType }) => {
         email: values.email
     })
 
-    setAccountId(user.accountId) //Store the accountId returned from the backend in the state
+    setTokenId(user.tokenId) //Store the tokenId returned from the backend in the state, this opens the OTP modal
 
 
     }catch(err : unknown){
@@ -154,6 +156,8 @@ const AuthForm = ({ type }: { type: FormType }) => {
           </div>
         </form>
       </Form>
+
+      {tokenId && <OTPModal email={form.getValues("email")} tokenId={tokenId} />}
     </>
   )
 }

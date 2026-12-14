@@ -120,6 +120,23 @@
   @apply body-2 mx-auto w-fit rounded-xl bg-error/5 px-8 py-4 text-center text-error;
 }
 
+/* ===== OTP MODAL */
+@utility shad-alert-dialog {
+  @apply max-w-[95%]! gap-6! rounded-xl! bg-white! px-4! py-10! sm:w-fit! md:rounded-[30px]! md:px-8!;
+}
+@utility otp-close-button {
+  @apply absolute -top-7 -right-1 cursor-pointer sm:-top-4 sm:-right-2;
+}
+@utility shad-otp {
+  @apply flex w-full justify-between gap-1 sm:gap-2;
+}
+@utility shad-otp-slot {
+  @apply size-12! rounded-xl! border-2! border-light-300! text-[28px]! font-medium! text-brand-100! shadow-drop-1 data-[active=true]:border-brand! data-[active=true]:ring-brand/30! md:size-16! md:text-[40px]!;
+}
+@utility shad-submit-btn {
+  @apply primary-btn! h-12!;
+}
+
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
