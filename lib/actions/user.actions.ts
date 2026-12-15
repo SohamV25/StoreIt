@@ -67,7 +67,7 @@ export const verifyOTP = async({tokenId, password} : {tokenId: string, password:
     const {account} = await createAdminClient();
 
     try{
-        const session = await account.createSession({tokenId, secret: password});
+        const session = await account.createSession({tokenId, secret: password});// we send the tokenId and the code the user typed to appwrite, if it is correct, appwrite will return a session object which we can use to log the user in else it will throw an error
 
         (await cookies()).set("appwrite-session", session.secret, {
             path: "/",
