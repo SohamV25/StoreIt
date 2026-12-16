@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form"
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { createAccount } from "@/lib/actions/user.actions"
+import { createAccount, signInUser } from "@/lib/actions/user.actions"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -54,10 +54,10 @@ const AuthForm = ({ type }: { type: FormType }) => {
     setTokenId(null); //Remove the old OTP modal so that it opens again for the new code
 
     try{
-        const user = await createAccount({
+        const user =  type === "sign-up" ? await createAccount({
         fullName: values.fullName || "",
-        email: values.email
-    })
+        email: values.email,
+    }) : await signInUser({email : values.email})
 
     setTokenId(user.tokenId) //Store the tokenId returned from the backend in the state, this opens the OTP modal
 
@@ -160,6 +160,6 @@ const AuthForm = ({ type }: { type: FormType }) => {
       {tokenId && <OTPModal email={form.getValues("email")} tokenId={tokenId} />}
     </>
   )
-}
+} 
 
-export default AuthForm
+export default AuthForm;
